@@ -77,3 +77,12 @@ WHERE ts >= '2024-01-01';
 
 - BANKNIFTY Index OHLC data: [https://github.com/technovusin/banknifty-historical-data](https://github.com/technovusin/banknifty-historical-data)
 - SENSEX Index OHLC data: [https://github.com/technovusin/sensex-historical-data](https://github.com/technovusin/sensex-historical-data)
+- NIFTY / SENSEX / BANKNIFTY Options & Futures (`1m` OHLCV + OI): [https://github.com/seepananikhil/marketdata](https://github.com/seepananikhil/marketdata)
+
+## Optional Futures & Options Extension
+
+To help extend this dataset with **1-minute Futures (`OHLCV + OI`)** and **per-strike weekly Options (`CE`/`PE`)**, `scripts/fetch_weekly_options.py` (using Kotak Neo via `NEO_*` environment variables) writes:
+
+- Combined daily CSV: `options_data/<index>/1min/YYYY/MM/<INDEX>_options_1min_YYYY-MM-DD.csv`
+- Per-strike partitions: `options_data/<index>/1min/YYYY/MM/YYYY-MM-DD/{strike}/{CE,PE}.csv` + `spot.csv`
+- Suggested Futures schema: `futures/1min/NIFTY_CONT_FUT_1min.csv` (`Epoch,Timestamp,Open,High,Low,Close,Volume,OI`)
